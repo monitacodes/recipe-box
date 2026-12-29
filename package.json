@@ -1,0 +1,12 @@
+{
+  "name": "recipe-box", "version": "1.0.0", "private": true,
+  "description": "Original full-stack recipe box: search, cooking mode with timers, serving scaler, meal plan week board, auto shopping list.",
+  "workspaces": ["client", "server"], "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "build:pages": "npm run build -w client -- --outDir ../docs --emptyOutDir",
+    "start": "npm run start -w server", "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}
